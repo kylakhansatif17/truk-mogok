@@ -37,7 +37,7 @@ python -m scripts.run_benchmark cases/scenarios/case_07_truk_mogok_radar_auri.ya
 
 ## 2. Bab 6.5 — Estimasi Kendaraan Tertahan Selama 90 Menit (13.30–15.00 WIB)
 
-Berdasarkan berita detikNews (17 Maret 2025), truk kontainer mogok berlangsung selama **±90 menit ($T = 1{,}5\ \text{jam}$)** dan memicu kemacetan sepanjang **±5,5 km** hingga Jl. Putri Tunggal dan Taman Wiladatika.
+Berdasarkan berita detikNews (18 Maret 2025), truk kontainer mogok berlangsung selama **±90 menit ($T = 1{,}5\ \text{jam}$)** dan memicu kemacetan di Jl. Radar Auri dan Jl. Putri Tunggal hingga Taman Wiladatika.
 
 Dengan kapasitas aliran maksimum normal koridor sebesar **$F_{\text{normal}} = 665{,}8\ \text{skr/jam}$**, kita dapat menghitung estimasi jumlah kendaraan (*satuan kendaraan ringan*, `skr`) yang tertahan:
 
@@ -53,8 +53,8 @@ Dengan kapasitas aliran maksimum normal koridor sebesar **$F_{\text{normal}} = 6
 3. **Skenario C — 1 Lajur Parsial Penuh 90 Menit ($F_{\text{1-lajur}} = 368{,}8\ \text{skr/jam}$):**
    $$\text{Kendaraan Tertahan} = (665{,}8 - 368{,}8) \times 1{,}5 = 297{,}0 \times 1{,}5 = \mathbf{445{,}5 \approx 446\ \text{skr}}$$
 
-**Validasi Empiris terhadap Panjang Antrean (±5,5 km):**  
-Jika 1 `skr` (mobil pribadi + jarak antar kendaraan saat macet merayap) menempati sekitar **5,5–6,0 meter** pada 1 lajur efektif, maka akumulasi **722–999 skr** menghasilkan panjang antrean sekitar **4,0–6,0 km**. Angka ini sangat konsisten dengan laporan lapangan **±5,5 km**.
+**Uji Kewajaran terhadap Panjang Rute (±5,5 km menurut Google Maps):**  
+Jika 1 `skr` (mobil pribadi + jarak antar kendaraan saat macet merayap) menempati sekitar **5,5–6,0 meter** pada 1 lajur efektif, maka akumulasi **722–999 skr** menghasilkan panjang antrean sekitar **4,0–6,0 km**. Angka ini sebanding dengan panjang rute Radar Auri sampai Wiladatika **±5,5 km menurut Google Maps**. Berita hanya menyebut kemacetan mencapai Taman Wiladatika dan tidak menyebut panjang antrean dalam kilometer, sehingga perbandingan ini hanya gambaran kasar.
 
 ---
 
@@ -103,6 +103,6 @@ Kedua algoritma (`FordFulkerson` maupun `Dinic` inkremental) menghasilkan nilai 
 1. **Penambahan Edge Alternatif (*Bypass* / Menghilangkan *Cut-Edge*)**:  
    Titik kritis utama adalah `(10, 16)` yang berperan sebagai *single point of failure* (saat ditutup, Max Flow langsung jatuh ke `0.0`). Penambahan jalur alternatif/penghubung dari koridor selatan (`N12` / `N21` Jl. Ramitor–Telkom) atau jalur lokal menuju `N16`/`N17` akan memecah ketergantungan tunggal sehingga saat `(10, 16)` tertutup total, Max Flow tidak menjadi nol.
 2. **Pelebaran / Manajemen Hambatan Samping pada Bottleneck Normal `(1, 2)`**:  
-   Dalam kondisi normal, kapasitas seluruh koridor tertahan di `665.8 skr/jam` hanya karena segmen `N01–N02` (lebar 4,71 m, hambatan samping tinggi `FCHS = 0.82`), padahal segmen lain memiliki kapasitas `831–1313 skr/jam`. Penertiban parkir/aktivitas tepi jalan di `N01–N02` dapat menaikkan kapasitas dasar koridor secara signifikan.
+   Dalam kondisi normal, kapasitas seluruh koridor tertahan di `665.8 skr/jam` hanya karena segmen `N01–N02` (lebar 4,71 m, hambatan samping tinggi `FCHS = 0.82`), padahal segmen lain pada jalur utama memiliki kapasitas `747–1298 skr/jam`. Penertiban parkir/aktivitas tepi jalan di `N01–N02` dapat menaikkan kapasitas dasar koridor secara signifikan.
 3. **Rekayasa *Contraflow* Cepat Berbasis Deteksi Bottleneck Dinamis**:  
    Saat gangguan terjadi di pertigaan `N10 → N16`, pembukaan 1 lajur (`368.8 skr/jam`) langsung memulihkan **55,4%** aliran maksimum normal. Implementasi skema *contraflow* cepat pada arah berlawanan (`(16, 10)`) dapat memaksimalkan kapasitas sisa sambil menunggu evakuasi truk.
