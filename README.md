@@ -6,10 +6,10 @@ Tugas Besar ETS Matematika Diskrit Lanjut 2026, Kelas 2A D4.
 
 | NIM | Nama | Peran |
 |-----|------|-------|
-| ...003 | <NAMA LENGKAP> | Anggota 1: Isu, Fishbone, dokumentasi |
-| ...013 | <NAMA LENGKAP> | Anggota 2: Pemodelan graf dan skenario YAML |
-| ...018 | <NAMA LENGKAP> | Anggota 3: Pipeline dan algoritma |
-| ...026 | <NAMA LENGKAP> | Anggota 4: Benchmark dan analisis |
+| ...003 | Aulia Rahmi Taufik | Anggota 2: Pemodelan graf dan skenario YAML |
+| ...013 | Iman Satrio Wicaksono | Anggota 4: Benchmark dan analisis |
+| ...018 | Kyla Khansa | Anggota 1: Isu, fishbone, dan dokumentasi |
+| ...026 | Muhammad Salman Alfarisi | Anggota 3: Pipeline dan algoritma |
 
 ## Isu yang Dikaji
 
@@ -25,6 +25,16 @@ Sumber: [detikNews, 18 Maret 2025](https://news.detik.com/berita/d-7828306/truk-
 - Algoritma Advance: Dinic dengan Incremental Residual Repair, O(V^2E).
 - Skenario dinamis: kondisi normal, truk mogok (kapasitas 0), lalu satu lajur dibuka petugas.
 
+## Hasil Utama (Graf Jl. Radar Auri, 23 simpul dan 41 sisi)
+
+| Fase | Aliran maksimum (skr/jam) | Min-cut |
+|---|---|---|
+| Normal | 665,8 | Ruas N01-N02 |
+| Truk mogok (tutup total) | 0 | Ruas N10-N16 |
+| Satu lajur dibuka (40%) | 368,8 | Ruas N10-N16 |
+
+Edmonds-Karp dan Dinic memberi hasil yang sama. Pada perubahan kapasitas dinamis Dinic ±2,55 kali lebih cepat. Analisis lengkap ada di `docs/ANALISIS_BAB6_BAB7.md`.
+
 ## Struktur Repositori
 
 | Folder/File | Isi |
@@ -35,7 +45,7 @@ Sumber: [detikNews, 18 Maret 2025](https://news.detik.com/berita/d-7828306/truk-
 | `scripts/` | `run_simulation.py` dan `run_benchmark.py` |
 | `tests/` | Unit test dan stress test |
 | `output/` | Hasil JSON trace dan plot PNG |
-| `docs/` | Dokumen Word, fishbone, slide, bukti di `docs/assets/` |
+| `docs/` | Dokumen Word, fishbone, slide, analisis Bab 6-7, data observasi di `docs/data/`, bukti di `docs/assets/` |
 
 ## Tutorial Penggunaan Aplikasi
 
