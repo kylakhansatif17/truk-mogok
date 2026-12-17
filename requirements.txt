@@ -3,6 +3,7 @@ networkx>=3.0
 
 # --- Visualization ---
 matplotlib>=3.7.0
+streamlit>=1.68,<2
 
 # --- Scenario Configuration Parser ---
 pyyaml>=6.0

@@ -75,6 +75,23 @@ TUTORIAL PENGGUNAAN APLIKASI
    cd truk-mogok
    pip install -r requirements.txt
 
+### Visualisasi web dengan Streamlit
+
+Dari folder utama proyek, setelah memasang dependensi, jalankan
+
+```bash
+python -m streamlit run streamlit_app.py
+```
+
+Buka http://localhost:8501 jika browser belum terbuka. Pilih kondisi jalan
+dan algoritma untuk melihat aliran maksimum dan min-cut. Arahkan kursor ke
+simpul atau panah untuk melihat detail. Tab Detail ruas memuat seluruh sisi.
+
+Web membaca skenario Radar Auri langsung dari YAML melalui SimulationRunner.
+Kedua arah jalan ditampilkan setelah semua perubahan pada fase yang sama
+selesai. Diagram memakai tata letak skematis. Tidak perlu membuat PNG atau
+JSON terlebih dahulu.
+
 2. Jalankan test
 
    python -m pytest -v
