@@ -30,9 +30,9 @@ Gunakan nomor anggota yang sudah disepakati. Isi jawaban langsung di bagian yang
 
 ### Anggota 3 · Task03 Pemodelan Logika Proposisi
 
-- [ ] Susun 10 pernyataan penyebab spesifik dari tiga kategori hijau. Diagram memuat sembilan butir. Uraikan butir gabungan seperti lebar dan geometri jalan menjadi dua aspek yang berbeda jika didukung data. Periksa juga analisis awal UTS.
-- [ ] Isi tabel dengan ID, kategori, kalimat natural, nama Fact dan dasar pernyataan. Verifikasi dugaan seperti kelebihan muatan sebelum menyatakannya sebagai kejadian. Tandai asumsi yang hanya berlaku dalam skenario.
-- [ ] Kirim tabel final ke Anggota 1 dan 4. Sepakati penamaan sebelum kode digabung.
+- [x] Susun 10 pernyataan penyebab spesifik dari tiga kategori hijau. Diagram memuat sembilan butir. Uraikan butir gabungan seperti lebar dan geometri jalan menjadi dua aspek yang berbeda jika didukung data. Periksa juga analisis awal UTS.
+- [x] Isi tabel dengan ID, kategori, kalimat natural, nama Fact dan dasar pernyataan. Verifikasi dugaan seperti kelebihan muatan sebelum menyatakannya sebagai kejadian. Tandai asumsi yang hanya berlaku dalam skenario.
+- [x] Kirim tabel final ke Anggota 1 dan 4. Sepakati penamaan sebelum kode digabung.
 
 ### Anggota 1 · Task03 Implementasi Rules
 
@@ -53,8 +53,8 @@ Gunakan nomor anggota yang sudah disepakati. Isi jawaban langsung di bagian yang
 
 ### Anggota 3 · Tugas A dan C
 
-- [ ] Tinjau kembali 10 akar masalah. Pilih lima Facts proposisional dan ubah menjadi lima predikat dengan minimal satu argumen yang mewakili objek atau simpul graf. Tampilkan kalimat asal, notasi FOL dan kode Prolog.
-- [ ] Untuk analisis *loss of information*, pilih minimal satu pernyataan asli. Bandingkan dengan predikatnya dan jelaskan informasi yang hilang serta pengaruhnya pada kesimpulan.
+- [x] Tinjau kembali 10 akar masalah. Pilih lima Facts proposisional dan ubah menjadi lima predikat dengan minimal satu argumen yang mewakili objek atau simpul graf. Tampilkan kalimat asal, notasi FOL dan kode Prolog.
+- [x] Untuk analisis *loss of information*, pilih minimal satu pernyataan asli. Bandingkan dengan predikatnya dan jelaskan informasi yang hilang serta pengaruhnya pada kesimpulan.
 
 ### Anggota 4 · Tugas A dan C
 
@@ -83,10 +83,10 @@ Gunakan nomor anggota yang sudah disepakati. Isi jawaban langsung di bagian yang
 
 ### Anggota 3 · Tugas B Tahap 1 dan pengujian inferensi
 
-- [ ] Isi topik dan rumuskan satu argumen kebijakan terkait kemacetan yang akan diuji. Definisikan minimal enam predikat dan tiga konstanta beserta maknanya.
-- [ ] Susun minimal delapan Facts termasuk fakta spesifik yang diuji, serta minimal lima Rules. Setiap Rule harus memakai variabel dan minimal dua predikat dalam body. Pastikan semua syarat tambahan tersedia di KB.
-- [ ] Rancang lima query bersama Anggota 1. Cakupan pilihan tim meliputi satu langkah, rantai dua langkah, rantai tiga langkah, gabungan beberapa kondisi serta satu pengujian saat syarat belum terpenuhi. Tandai rantai dua langkah paling kompleks untuk Modul 9.
-- [ ] Jalankan kelimanya pada KB final. Kirim tabel ID, query, hasil aktual, Facts dan Rules yang terlibat ke Anggota 4. Untuk hasil gagal, sebutkan syarat yang gagal dibuktikan.
+- [x] Isi topik dan rumuskan satu argumen kebijakan terkait kemacetan yang akan diuji. Definisikan minimal enam predikat dan tiga konstanta beserta maknanya.
+- [x] Susun minimal delapan Facts termasuk fakta spesifik yang diuji, serta minimal lima Rules. Setiap Rule harus memakai variabel dan minimal dua predikat dalam body. Pastikan semua syarat tambahan tersedia di KB.
+- [x] Rancang lima query bersama Anggota 1. Cakupan pilihan tim meliputi satu langkah, rantai dua langkah, rantai tiga langkah, gabungan beberapa kondisi serta satu pengujian saat syarat belum terpenuhi. Tandai rantai dua langkah paling kompleks untuk Modul 9.
+- [x] Jalankan kelimanya pada KB final. Kirim tabel ID, query, hasil aktual, Facts dan Rules yang terlibat ke Anggota 4. Untuk hasil gagal, sebutkan syarat yang gagal dibuktikan.
 
 ### Anggota 1 · Tugas B Tahap 2 dan 4 · Penanggung jawab visualisasi
 
@@ -119,8 +119,8 @@ Gunakan nomor anggota yang sudah disepakati. Isi jawaban langsung di bagian yang
 
 ### Anggota 3 · Tugas B, bentuk klausa dan negasi
 
-- [ ] Ubah kedua Rules beserta seluruh Facts pendukung ke CNF. Untuk body majemuk gunakan bentuk (A ∧ B) → C yang setara dengan ¬A ∨ ¬B ∨ C.
-- [ ] Tambahkan negasi goal sebagai klausa tersendiri. Jelaskan tujuan sangkalan, beri nomor seluruh klausa dan serahkan ke Anggota 1.
+- [x] Ubah kedua Rules beserta seluruh Facts pendukung ke CNF. Untuk body majemuk gunakan bentuk (A ∧ B) → C yang setara dengan ¬A ∨ ¬B ∨ C.
+- [x] Tambahkan negasi goal sebagai klausa tersendiri. Jelaskan tujuan sangkalan, beri nomor seluruh klausa dan serahkan ke Anggota 1.
 
 ### Anggota 1 · Tugas B, pembuktian resolusi
 
