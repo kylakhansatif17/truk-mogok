@@ -132,7 +132,7 @@ Syarat: **SWI-Prolog** sudah terpasang.
 pip install -r requirements.txt
 cd logic/modul8
 python uji_kb.py
-python -m streamlit run app_inferensi_streamlit.py
+python -m streamlit run app_inferensi_kebijakan.py
 ```
 
 Versi EAS memuat 15 fakta dan 8 aturan dari `prolog_kb.pl`. Delapan tombol uji mencakup antrean di N10, dampak pada N09–N10, dan usulan pengalihan ke N09–N21. Q05 menguji kegagalan pembuktian. Gunakan Query Kustom untuk mencoba `melintas(X,ruas_n11_n12)` atau `perlu_pembatasan(R)`.

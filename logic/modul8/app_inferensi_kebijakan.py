@@ -1,5 +1,5 @@
 """Aplikasi inferensi KB truk mogok Jl. Radar Auri.
-Jalankan dari folder ini:  streamlit run app_inferensi_streamlit.py
+Jalankan dari folder ini:  streamlit run app_inferensi_kebijakan.py
 """
 import itertools
 import json
@@ -10,6 +10,7 @@ from pathlib import Path
 import streamlit as st
 from pyswip import Prolog
 
+# Cari KB relatif terhadap lokasi aplikasi agar perintah dari akar proyek juga berfungsi.
 KB_FILE = Path(__file__).with_name("prolog_kb.pl")
 # Referensi dan glossary disimpan terpisah dari kode
 REF = json.loads(Path(__file__).with_name("referensi.json").read_text(encoding="utf-8"))
@@ -37,14 +38,19 @@ LABEL = {
     "perlu_dialihkan": "Alihkan arus dari {0} ke {1}",
 }
 
+# Urutan entri kesimpulan menentukan urutan tombol dan daftar pilihan resolusi.
+# Skrip uji_kb.py membaca daftar yang sama untuk pengujian terminal.
 PILIHAN = [(kode, data["judul"], data["query"]) for kode, data in REF["kesimpulan"].items()]
 
+# Formulir kustom menerima satu predikat dengan argumen sederhana dan titik akhir opsional.
 POLA_GOAL = re.compile(r"^\s*([a-z]\w*)\s*\(([\w\s,]+)\)\s*\.?\s*$")
 nomor_var = itertools.count()
 
 
 # ---------- Membaca KB ----------
 def pecah_goal(teks):
+    # Setiap goal disimpan sebagai pasangan nama predikat dan tuple argumen.
+    # Pemisahan berdasarkan koma berlaku untuk atom dan variabel tanpa funktor bertingkat.
     nama, isi = re.match(r"\s*(\w+)\((.*)\)\s*$", teks).groups()
     return (nama, tuple(a.strip() for a in isi.split(",")))
 
@@ -55,11 +61,14 @@ def tulis(goal):
 
 def baca_kb():
     facts, rules = [], []
+    # Pembaca visualisasi memerlukan satu klausa lengkap per baris.
+    # Kode F atau R di akhir baris menghubungkan klausa dengan sumber di referensi.json.
     for baris in KB_FILE.read_text(encoding="utf-8").splitlines():
         m = re.match(r"^\s*([a-z].*?)\.\s*%\s*([FR]\d+)", baris)
         if not m:
             continue
         klausa, kode = m.groups()
+        # Pada Rule, simpan urutan premis agar diagram mengikuti penelusuran dari kiri ke kanan.
         if ":-" in klausa:
             head, body = klausa.split(":-")
             goals = [pecah_goal(g) for g in re.findall(r"\w+\([^)]*\)", body)]
@@ -72,13 +81,17 @@ def baca_kb():
 # ---------- Prolog ----------
 @st.cache_resource
 def kunci():
+    # Cache Streamlit membagikan kunci ini kepada sesi yang mengakses mesin Prolog.
     return threading.Lock()
 
 
 def jalankan(query):
+    # Pemuatan KB dan pengambilan semua solusi harus selesai dalam satu giliran.
     with kunci():
         prolog = Prolog()
         prolog.consult(KB_FILE.as_posix())
+        # Goal konkret yang berhasil menghasilkan satu kamus kosong dalam daftar.
+        # Daftar kosong berarti Prolog tidak menemukan pembuktian.
         return list(prolog.query(query))
 
 
@@ -88,6 +101,7 @@ def is_var(t):
 
 
 def walk(t, s):
+    # Ikuti rantai substitusi, misalnya X terikat ke Y lalu Y terikat ke truk_a.
     while is_var(t) and t in s:
         t = s[t]
     return t
@@ -98,11 +112,14 @@ def terapkan(goal, s):
 
 
 def unify(a, b, s):
+    # Dua predikat hanya dapat disatukan jika nama dan jumlah argumennya cocok.
     if a[0] != b[0] or len(a[1]) != len(b[1]):
         return None
+    # Salin substitusi agar kegagalan satu cabang tidak mengubah cabang lainnya.
     s = dict(s)
     for x, y in zip(a[1], b[1]):
         x, y = walk(x, s), walk(y, s)
+        # Lewati nilai yang sama untuk mencegah variabel menunjuk ke dirinya sendiri.
         if x == y:
             continue
         if is_var(x):
@@ -110,6 +127,7 @@ def unify(a, b, s):
         elif is_var(y):
             s[y] = x
         else:
+            # Dua konstanta berbeda tidak dapat disatukan melalui substitusi.
             return None
     return s
 
@@ -119,8 +137,10 @@ def ganti_nama(head, body):
     peta = {}
 
     def baru(t):
+        # Setiap kemunculan garis bawah tunggal mewakili variabel bebas yang berbeda.
         if t == "_":
             return f"_{next(nomor_var)}"
+        # Variabel bernama harus konsisten dalam satu aturan dan unik pada pemanggilan berikutnya.
         return peta.setdefault(t, f"{t}_{n}") if is_var(t) else t
 
     ubah = lambda g: (g[0], tuple(baru(a) for a in g[1]))
@@ -129,15 +149,18 @@ def ganti_nama(head, body):
 
 def buktikan(goal, s, facts, rules):
     """Semua cara membuktikan goal: menghasilkan (substitusi, simpul)."""
+    # Fakta yang cocok menjadi daun pohon pembuktian.
     for kode, fakta, _ in facts:
         s2 = unify(goal, fakta, s)
         if s2 is not None:
             yield s2, {"jenis": "fakta", "kode": kode, "goal": fakta, "ok": True}
     for kode, head, body, sintaks in rules:
+        # Beri nama lokal sebelum menyatukan kepala aturan dengan tujuan saat ini.
         h, b, peta = ganti_nama(head, body)
         s2 = unify(goal, h, s)
         if s2 is None:
             continue
+        # Satu aturan dapat menghasilkan beberapa pohon jika premis memiliki beberapa solusi.
         for s3, anak in buktikan_semua(b, s2, facts, rules):
             yield s3, {"jenis": "aturan", "kode": kode, "goal": terapkan(h, s3),
                        "ok": True, "anak": anak, "sintaks": sintaks,
@@ -145,9 +168,12 @@ def buktikan(goal, s, facts, rules):
 
 
 def buktikan_semua(goals, s, facts, rules):
+    # Daftar subtujuan kosong menandakan semua kondisi pada cabang ini terpenuhi.
     if not goals:
         yield s, []
         return
+    # Gunakan ikatan dari premis pertama saat membuktikan premis berikutnya.
+    # Jika premis berikutnya gagal, generator mencoba solusi lain untuk premis pertama.
     for s1, node in buktikan(goals[0], s, facts, rules):
         for s2, sisa in buktikan_semua(goals[1:], s1, facts, rules):
             yield s2, [node] + sisa
@@ -155,8 +181,10 @@ def buktikan_semua(goals, s, facts, rules):
 
 def jejak(goal, facts, rules):
     """Pohon bukti. Jika gagal, tandai syarat pertama yang tidak terbukti."""
+    # Pilih satu pembuktian lengkap untuk diagram, meski tabel hasil berisi beberapa solusi.
     for _, node in buktikan(goal, {}, facts, rules):
         return node
+    # Jika tidak ada bukti lengkap, telusuri kembali syarat untuk menjelaskan kegagalan.
     for kode, head, body, sintaks in rules:
         h, b, peta = ganti_nama(head, body)
         s = unify(goal, h, {})
@@ -164,6 +192,7 @@ def jejak(goal, facts, rules):
             continue
         anak, gagal = [], False
         for sub in b:
+            # Setelah syarat gagal, bedakan syarat yang dilewati dari syarat yang sudah diuji.
             if gagal:
                 anak.append({"jenis": "lewat", "goal": terapkan(sub, s), "ok": False})
                 continue
@@ -189,6 +218,7 @@ def kalimat(goal):
     return teks
 
 
+# Bagi label panjang pada batas kata agar nama ruas tetap terbaca di dalam simpul.
 def bungkus(teks, lebar=26):
     baris = [""]
     for kata in teks.split():
@@ -198,6 +228,7 @@ def bungkus(teks, lebar=26):
     return "\\n".join(baris)
 
 
+# Anak mewakili premis dan panah mengarah dari premis ke kesimpulan.
 def gambar(akar):
     garis = ['digraph {', 'rankdir=TB; bgcolor="white"; nodesep=0.25; ranksep=0.35;',
              'node [shape=box, style="rounded,filled", fontname="Arial", fontsize=13];',
@@ -236,6 +267,7 @@ def gambar(akar):
     return "\n".join(garis)
 
 
+# Kunjungi premis sebelum induknya agar tabel unifikasi mengikuti urutan bukti.
 def rincian(node):
     for a in node.get("anak", []):
         yield from rincian(a)
@@ -264,12 +296,14 @@ def bersih(goal):
     return tulis((goal[0], tuple(re.sub(r"_\d+$", "", a) or "_" for a in goal[1])))
 
 
+# Setiap aturan dalam KB ini memiliki paling banyak satu argumen anonim.
 def beri_nama(head, body):
     """Variabel anonim diberi nama Y agar bisa ditulis dalam FOL dan CNF."""
     ubah = lambda g: (g[0], tuple("Y" if a == "_" else a for a in g[1]))
     return ubah(head), [ubah(g) for g in body]
 
 
+# Kuantifikasi setiap variabel sekali, termasuk yang hanya muncul pada premis.
 def fol(head, body):
     head, body = beri_nama(head, body)
     var = list(dict.fromkeys(a for g in body + [head] for a in g[1] if is_var(a)))
@@ -277,6 +311,7 @@ def fol(head, body):
     return f"{kuantor} ( {' ∧ '.join(map(tulis, body))} → {tulis(head)} )"
 
 
+# Implikasi dengan premis gabungan menjadi disjungsi premis negatif dan kepala positif.
 def cnf(head, body):
     head, body = beri_nama(head, body)
     return " ∨ ".join([f"¬{tulis(g)}" for g in body] + [tulis(head)])
@@ -284,6 +319,7 @@ def cnf(head, body):
 
 def resolusi(pohon):
     """Resolusi dari negasi goal, mengikuti urutan pembuktian Prolog."""
+    # Daftar sisa mewakili literal negatif yang masih perlu dieliminasi.
     sisa, langkah = [pohon["goal"]], []
 
     def klausa():
@@ -311,6 +347,7 @@ def resolusi(pohon):
     return langkah, selesai, (bersih(sisa[0]) if sisa else "")
 
 
+# Sumber internal ditampilkan sebagai teks jika referensi tidak memiliki URL.
 def tautan(daftar):
     hasil = []
     for k in daftar:
@@ -328,6 +365,7 @@ def tabel(baris, kode=()):
     st.markdown("\n".join(garis))
 
 
+# Gunakan hasil PySwip untuk status validitas dan jejak lokal untuk penjelasannya.
 def tampilkan_hasil(goal, facts, rules):
     solusi = jalankan(tulis(goal))
     if solusi:
@@ -345,10 +383,12 @@ def tampilkan_hasil(goal, facts, rules):
 # ---------- Halaman ----------
 st.set_page_config(page_title="Inferensi Truk Mogok", layout="wide")
 facts, rules = baca_kb()
+# Catat aritas dari fakta, kepala aturan, dan premis untuk validasi query kustom.
 predikat = {g[0]: len(g[1]) for g in
             [f[1] for f in facts] + [r[1] for r in rules] + [b for r in rules for b in r[2]]}
 
 st.title("Analisis Inferensi Kebijakan Kemacetan di Jalan Radar Auri, Depok")
+# Predikat terakhir pada rantai pengalihan membedakan KB EAS dari versi awal Modul 8.
 try:
     if not jalankan("current_predicate(perlu_dialihkan/2)"):
         st.error("Aturan pengalihan arus belum dimuat.")
@@ -386,6 +426,7 @@ with tab_kb:
         else:
             st.caption("Tidak ada yang cocok.")
 
+# Simpan ID pilihan agar hasil tetap terlihat setelah Streamlit menjalankan ulang halaman.
 with tab_uji:
     kolom = st.columns(4)
     for i, (kode, judul, query) in enumerate(PILIHAN):
@@ -401,6 +442,7 @@ with tab_uji:
         ref = REF["kesimpulan"][kode]
         st.info(f"**Asal kesimpulan.** {ref['catatan']}\n\n**Sumber data:** {tautan(ref['sumber'])}")
 
+# Untuk query bervariabel, negasikan tujuan konkret dari solusi yang diperlihatkan.
 with tab_res:
     st.markdown("Resolusi membuktikan goal dengan **menambahkan negasinya**, "
                 "lalu mencari kontradiksi (klausa kosong □).")
@@ -426,6 +468,7 @@ with tab_res:
         st.warning(f"⚠️ Berhenti di `{mentok}` karena tidak ada Fact atau Rule yang cocok. "
                    "Klausa kosong tidak diperoleh, jadi goal belum terbukti.")
 
+# Periksa nama, jumlah argumen, dan bentuk setiap token sebelum memanggil Prolog.
 with tab_kustom:
     teks = st.text_input("Masukkan query (contoh: perlu_pembatasan(R))")
     if st.button("Jalankan query kustom"):
@@ -439,6 +482,7 @@ with tab_kustom:
             goal = (m.group(1), tuple(args))
             tampilkan_hasil(goal, facts, rules)
 
+# Glosarium berasal dari sumber yang sama dengan penjelasan fakta dan aturan.
 with tab_glos:
     for judul, kunci_ref, kolom in [("Predikat", "predikat", "Predikat"), ("Atom", "atom", "Atom"),
                                     ("Variabel", "variabel", "Variabel"), ("Istilah", "istilah", "Istilah")]:

@@ -90,8 +90,8 @@ Gunakan nomor anggota yang sudah disepakati. Isi jawaban langsung di bagian yang
 
 ### Anggota 1 · Tugas B Tahap 2 dan 4 · Penanggung jawab visualisasi
 
-- [x] Implementasikan KB kasus truk di Python dengan PySwip. Siapkan `prolog_kb.pl` dan modifikasi template modul menjadi `app_inferensi_streamlit.py`. Pastikan hasil kelima query di aplikasi sama dengan hasil skrip Python.
-- [x] Sediakan tampilan KB, pilihan lima inferensi, tombol jalankan, input query kustom dan hasilnya. Jalankan dari folder aplikasi dengan `streamlit run app_inferensi_streamlit.py`.
+- [x] Implementasikan KB kasus truk di Python dengan PySwip. Siapkan `prolog_kb.pl` dan modifikasi template modul menjadi `app_inferensi_kebijakan.py`. Pastikan hasil kelima query di aplikasi sama dengan hasil skrip Python.
+- [x] Sediakan tampilan KB, pilihan lima inferensi, tombol jalankan, input query kustom dan hasilnya. Jalankan dari folder aplikasi dengan `streamlit run app_inferensi_kebijakan.py`.
 - [x] **Rancang tampilan utama.** Gunakan judul kasus, ringkasan jumlah Facts dan Rules dari KB, serta tiga tab yang jelas untuk Basis Pengetahuan, Uji Inferensi dan Query Kustom. Buat daftar Facts dan Rules mudah dicari berdasarkan ID atau predikat.
 - [x] **Jadikan alur pembuktian sebagai visual utama.** Saat query dipilih, tampilkan simpul fakta awal → aturan → kesimpulan antara → hasil akhir. Tampilkan syarat tambahan sebagai cabang yang masuk ke aturan terkait. Beri nomor langkah dan label singkat berbahasa Indonesia. Sediakan detail untuk melihat sintaks Prolog dan nilai variabel.
 - [x] **Tampilkan hasil sesuai eksekusi.** Sorot cabang yang berhasil dan tandai titik berhenti ketika syarat belum terbukti. Bedakan status “Terbukti”, “Belum terbukti” dan “Query tidak valid” dengan teks, ikon dan warna. Gunakan jejak yang telah diverifikasi untuk lima query pilihan. Untuk query kustom tampilkan solusi aktual yang tersedia.
