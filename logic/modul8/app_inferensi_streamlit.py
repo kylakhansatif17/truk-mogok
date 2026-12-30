@@ -3,7 +3,6 @@ Jalankan dari folder ini:  streamlit run app_inferensi_streamlit.py
 """
 import itertools
 import json
-import os
 import re
 import threading
 from pathlib import Path
@@ -28,15 +27,17 @@ LABEL = {
     "menutup_lajur": "{0} menutup lajur {1}",
     "kemacetan_di": "Kemacetan di {0}",
     "perlu_pembatasan": "{0} perlu pembatasan truk",
+    "evakuasi_lambat": "Evakuasi di {0} lambat",
+    "lalu_lintas_padat": "Lalu lintas di {0} padat",
+    "ujung_ruas": "{0} adalah ujung {1}",
+    "tersambung": "{0} tersambung ke {1}",
+    "jalur_alternatif": "Alternatif untuk {0} adalah {1}",
+    "antrean_panjang": "Antrean panjang di {1} pada {0}",
+    "ikut_terdampak": "{0} terdampak antrean dari {1}",
+    "perlu_dialihkan": "Alihkan arus dari {0} ke {1}",
 }
 
-PILIHAN = [
-    ("Q01", "1 langkah", "berisiko_mogok(truk_a, ruas_n10_n16)"),
-    ("Q02", "Rantai 2 langkah", "mogok_di(truk_a, ruas_n10_n16)"),
-    ("Q03", "Rantai 3 langkah", "menutup_lajur(truk_a, ruas_n10_n16)"),
-    ("Q04", "Gabungan kondisi", "kemacetan_di(ruas_n10_n16)"),
-    ("Q05", "Syarat tidak terpenuhi", "mogok_di(truk_a, ruas_n11_n12)"),
-]
+PILIHAN = [(kode, data["judul"], data["query"]) for kode, data in REF["kesimpulan"].items()]
 
 POLA_GOAL = re.compile(r"^\s*([a-z]\w*)\s*\(([\w\s,]+)\)\s*\.?\s*$")
 nomor_var = itertools.count()
@@ -77,8 +78,7 @@ def kunci():
 def jalankan(query):
     with kunci():
         prolog = Prolog()
-        os.chdir(KB_FILE.parent)
-        prolog.consult(KB_FILE.name)
+        prolog.consult(KB_FILE.as_posix())
         return list(prolog.query(query))
 
 
@@ -328,11 +328,18 @@ def tabel(baris, kode=()):
     st.markdown("\n".join(garis))
 
 
-def status(terbukti):
-    if terbukti:
-        st.success("✅ Terbukti")
+def tampilkan_hasil(goal, facts, rules):
+    solusi = jalankan(tulis(goal))
+    if solusi:
+        st.success("VALID · Terbukti")
+        bindings = [dict(row) for row in solusi if row]
+        if bindings:
+            tabel(bindings, kode=tuple(bindings[0]))
+            if len(bindings) > 1:
+                st.caption("Pohon pembuktian menampilkan solusi pertama.")
     else:
-        st.warning("⚠️ Belum terbukti")
+        st.warning("TIDAK VALID · Belum terbukti dalam KB")
+    tampilkan_bukti(goal, facts, rules)
 
 
 # ---------- Halaman ----------
@@ -341,7 +348,15 @@ facts, rules = baca_kb()
 predikat = {g[0]: len(g[1]) for g in
             [f[1] for f in facts] + [r[1] for r in rules] + [b for r in rules for b in r[2]]}
 
-st.title("Kemacetan Akibat Truk Kontainer Mogok di Jl. Radar Auri, Depok")
+st.title("Analisis Inferensi Kebijakan Kemacetan di Jalan Radar Auri, Depok")
+try:
+    if not jalankan("current_predicate(perlu_dialihkan/2)"):
+        st.error("Aturan pengalihan arus belum dimuat.")
+        st.stop()
+except Exception as error:
+    st.error(f"Gagal memuat prolog_kb.pl: {error}")
+    st.stop()
+st.caption("prolog_kb.pl berhasil dimuat · Truk B dan jalur alternatif merupakan skenario simulasi.")
 k1, k2 = st.columns(2)
 k1.metric("Jumlah Facts", len(facts))
 k2.metric("Jumlah Rules", len(rules))
@@ -372,14 +387,18 @@ with tab_kb:
             st.caption("Tidak ada yang cocok.")
 
 with tab_uji:
-    pilih = st.selectbox("Pilih inferensi", PILIHAN, format_func=lambda p: f"{p[0]} · {p[1]} · {p[2]}")
-    if st.button("Jalankan", type="primary"):
-        st.session_state.dipilih = pilih[0]
-    if st.session_state.get("dipilih") == pilih[0]:
-        st.code(f"?- {pilih[2]}.", language="prolog")
-        status(bool(jalankan(pilih[2])))
-        tampilkan_bukti(pecah_goal(pilih[2]), facts, rules)
-        ref = REF["kesimpulan"][pilih[0]]
+    kolom = st.columns(4)
+    for i, (kode, judul, query) in enumerate(PILIHAN):
+        with kolom[i % 4]:
+            if st.button(f"{kode} · {judul}", key=kode, width="stretch", help=query):
+                st.session_state.dipilih = kode
+    for kode, judul, query in PILIHAN:
+        if st.session_state.get("dipilih") != kode:
+            continue
+        st.subheader(f"{kode} · {judul}")
+        st.code(f"?- {query}.", language="prolog")
+        tampilkan_hasil(pecah_goal(query), facts, rules)
+        ref = REF["kesimpulan"][kode]
         st.info(f"**Asal kesimpulan.** {ref['catatan']}\n\n**Sumber data:** {tautan(ref['sumber'])}")
 
 with tab_res:
@@ -389,18 +408,20 @@ with tab_res:
     st.caption("P → Q ditulis ¬P ∨ Q. Fact sudah berbentuk klausa.")
     tabel([{"ID": r[0], "Klausa": cnf(r[1], r[2])} for r in rules]
           + [{"ID": f[0], "Klausa": tulis(f[1])} for f in facts], kode=("Klausa",))
-    p = st.selectbox("Pilih goal", PILIHAN, format_func=lambda p: f"{p[0]} · {p[2]}", key="res")
+    daftar_goal = {f"{kode} · {query}": query for kode, _, query in PILIHAN}
+    pilihan_goal = st.selectbox("Pilih goal", list(daftar_goal), key="res")
     st.subheader("2. Negasi goal")
-    st.code(f"¬{p[2]}", language=None)
+    pohon = jejak(pecah_goal(daftar_goal[pilihan_goal]), facts, rules)
+    st.code(f"¬{tulis(pohon['goal'])}", language=None)
     st.subheader("3. Langkah resolusi")
-    langkah, selesai, mentok = resolusi(jejak(pecah_goal(p[2]), facts, rules))
+    langkah, selesai, mentok = resolusi(pohon)
     for x in langkah:
         with st.container(border=True):
             st.markdown(f"**Langkah {x['Langkah']}** · dengan **{x['Dipakai']}** · "
                         f"hapus `{x['Literal yang dihapus']}` · unifikasi `{x['Unifikasi']}`")
             st.code(x["Hasil"], language=None, wrap_lines=True)
     if selesai:
-        st.success(f"✅ Klausa kosong □ diperoleh, jadi {p[2]} terbukti.")
+        st.success(f"✅ Klausa kosong □ diperoleh, jadi {tulis(pohon['goal'])} terbukti.")
     else:
         st.warning(f"⚠️ Berhenti di `{mentok}` karena tidak ada Fact atau Rule yang cocok. "
                    "Klausa kosong tidak diperoleh, jadi goal belum terbukti.")
@@ -416,13 +437,7 @@ with tab_kustom:
             st.error("❌ Query tidak valid. Gunakan satu predikat dari KB dengan jumlah argumen yang benar.")
         else:
             goal = (m.group(1), tuple(args))
-            solusi = jalankan(tulis(goal))
-            status(bool(solusi))
-            unik = list(dict.fromkeys(
-                ", ".join(f"{k} = {v}" for k, v in s.items()) for s in solusi if s))
-            for u in unik:
-                st.code(u, language="prolog")
-            tampilkan_bukti(goal, facts, rules)
+            tampilkan_hasil(goal, facts, rules)
 
 with tab_glos:
     for judul, kunci_ref, kolom in [("Predikat", "predikat", "Predikat"), ("Atom", "atom", "Atom"),

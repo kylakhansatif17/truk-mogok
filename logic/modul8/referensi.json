@@ -15,6 +15,14 @@
     "berita17": {
       "nama": "detikNews, 17 Maret 2025",
       "url": "https://news.detik.com/berita/d-7827469/truk-kontainer-mogok-melintang-di-jalan-radar-auri-depok-lalin-macet"
+    },
+    "model": {
+      "nama": "Asumsi skenario EAS Kelompok 1",
+      "url": ""
+    },
+    "modul7": {
+      "nama": "Modul 7, Tugas A",
+      "url": ""
     }
   },
   "klausa": {
@@ -67,6 +75,48 @@
       ],
       "dasar": "Ruas pembanding. Hambatan di pinggir jalannya tinggi."
     },
+    "F09": {
+      "sumber": [
+        "modul7"
+      ],
+      "dasar": "Evakuasi sekitar 90 menit dikategorikan lambat dalam model."
+    },
+    "F10": {
+      "sumber": [
+        "modul7"
+      ],
+      "dasar": "Model menetapkan lalu lintas padat di simpul N10."
+    },
+    "F11": {
+      "sumber": [
+        "ruas"
+      ],
+      "dasar": "N10 adalah ujung ruas N10–N16."
+    },
+    "F12": {
+      "sumber": [
+        "ruas"
+      ],
+      "dasar": "N09–N10 dan N10–N16 bertemu di N10."
+    },
+    "F13": {
+      "sumber": [
+        "model"
+      ],
+      "dasar": "N09–N21 dipilih sebagai alternatif dari N09 dalam simulasi."
+    },
+    "F14": {
+      "sumber": [
+        "model"
+      ],
+      "dasar": "Truk B adalah truk kontainer simulasi."
+    },
+    "F15": {
+      "sumber": [
+        "model"
+      ],
+      "dasar": "Truk B melewati N11–N12 dalam skenario pembanding."
+    },
     "R01": {
       "sumber": [],
       "dasar": "Truk kontainer berat, jadi bisa mogok saat melewati tanjakan."
@@ -86,6 +136,18 @@
     "R05": {
       "sumber": [],
       "dasar": "Kalau ruas itu macet dan dilewati truk kontainer, kami usulkan truk dibatasi."
+    },
+    "R06": {
+      "sumber": [],
+      "dasar": "Antrean memanjang saat ruas macet, evakuasi lambat dan lalu lintas di ujung ruas padat."
+    },
+    "R07": {
+      "sumber": [],
+      "dasar": "Model menganggap antrean berdampak pada ruas penghubung."
+    },
+    "R08": {
+      "sumber": [],
+      "dasar": "Arus dari ruas terdampak dapat dialihkan jika alternatif telah ditentukan."
     }
   },
   "kesimpulan": {
@@ -94,34 +156,71 @@
         "berita",
         "ruas"
       ],
-      "catatan": "Dari F01, F02, F03 lewat R01."
+      "catatan": "Dari F01, F02, F03 lewat R01.",
+      "judul": "1 langkah",
+      "query": "berisiko_mogok(truk_a, ruas_n10_n16)"
     },
     "Q02": {
       "sumber": [
         "berita",
         "ruas"
       ],
-      "catatan": "Dari hasil Q01 dan F06 lewat R02."
+      "catatan": "Dari hasil Q01 dan F06 lewat R02.",
+      "judul": "Rantai 2 langkah",
+      "query": "mogok_di(truk_a, ruas_n10_n16)"
     },
     "Q03": {
       "sumber": [
         "berita",
         "pkji"
       ],
-      "catatan": "Dari hasil Q02 dan F04 lewat R03."
+      "catatan": "Dari hasil Q02 dan F04 lewat R03.",
+      "judul": "Rantai 3 langkah",
+      "query": "menutup_lajur(truk_a, ruas_n10_n16)"
     },
     "Q04": {
       "sumber": [
         "berita",
         "pkji"
       ],
-      "catatan": "Dari hasil Q03 dan F05 lewat R04."
+      "catatan": "Dari hasil Q03 dan F05 lewat R04.",
+      "judul": "Gabungan kondisi",
+      "query": "kemacetan_di(ruas_n10_n16)"
     },
     "Q05": {
       "sumber": [
         "pkji"
       ],
-      "catatan": "Belum terbukti, karena tidak ada data truk_a lewat di ruas N11-N12."
+      "catatan": "F15 mencatat truk B di N11–N12. Tidak ada fakta bahwa truk A melintas di sana atau ruas itu menanjak.",
+      "judul": "Syarat tidak terpenuhi",
+      "query": "mogok_di(truk_a, ruas_n11_n12)"
+    },
+    "Q06": {
+      "sumber": [
+        "modul7",
+        "ruas"
+      ],
+      "catatan": "R06 menggabungkan Q04 dengan F09, F10 dan F11.",
+      "judul": "Antrean panjang",
+      "query": "antrean_panjang(R, N)"
+    },
+    "Q07": {
+      "sumber": [
+        "ruas",
+        "model"
+      ],
+      "catatan": "R07 menghubungkan antrean Q06 dengan ruas pada F12.",
+      "judul": "Ruas penghubung terdampak",
+      "query": "ikut_terdampak(S, R)"
+    },
+    "Q08": {
+      "sumber": [
+        "model",
+        "ruas"
+      ],
+      "catatan": "R08 memilih alternatif F13 untuk ruas terdampak dari Q07. Kelayakan rute lengkap masih perlu diperiksa.",
+      "judul": "Pengalihan arus",
+      "query": "perlu_dialihkan(S, A)"
     }
   },
   "predikat": {
@@ -135,17 +234,32 @@
     "mogok_di/2": "truk X mogok di ruas R",
     "menutup_lajur/2": "truk X menutup lajur ruas R",
     "kemacetan_di/1": "terjadi kemacetan di ruas R",
-    "perlu_pembatasan/1": "ruas R perlu pembatasan truk"
+    "perlu_pembatasan/1": "ruas R perlu pembatasan truk",
+    "evakuasi_lambat/1": "Evakuasi di N lambat",
+    "lalu_lintas_padat/1": "Lalu lintas di N padat",
+    "ujung_ruas/2": "N adalah ujung R",
+    "tersambung/2": "S tersambung ke R",
+    "jalur_alternatif/2": "Alternatif untuk S adalah A",
+    "antrean_panjang/2": "Antrean panjang di N pada R",
+    "ikut_terdampak/2": "S terdampak antrean dari R",
+    "perlu_dialihkan/2": "Alihkan arus dari S ke A"
   },
   "atom": {
     "truk_a": "nama untuk truk kontainer dalam kejadian ini",
     "ruas_n10_n16": "ruas antara simpul N10 dan N16 pada graf (lokasi truk)",
-    "ruas_n11_n12": "ruas antara simpul N11 dan N12 pada graf (pembanding)"
+    "ruas_n11_n12": "ruas antara simpul N11 dan N12 pada graf (pembanding)",
+    "truk_b": "truk kontainer simulasi",
+    "n10": "simpul lokasi kejadian",
+    "ruas_n09_n10": "ruas penghubung menuju N10",
+    "ruas_n09_n21": "alternatif dari N09"
   },
   "variabel": {
     "X": "mewakili truk",
     "R": "mewakili ruas jalan",
-    "_": "variabel anonim, nilainya tidak perlu ditampilkan"
+    "_": "variabel anonim, nilainya tidak perlu ditampilkan",
+    "N": "simpul ujung ruas",
+    "S": "ruas penghubung",
+    "A": "ruas alternatif"
   },
   "istilah": {
     "Fact": "pernyataan yang dianggap sudah benar",
