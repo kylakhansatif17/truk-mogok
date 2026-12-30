@@ -136,3 +136,18 @@ streamlit run app_inferensi_streamlit.py
 
 Fitur: Basis Pengetahuan, Uji Inferensi, Resolusi, Query Kustom, dan Glossary.
 Isi referensi dan glossary ada di `logic/modul8/referensi.json`.
+
+## Kode Logika Modul 6 dan 7
+
+Syarat: SWI-Prolog terpasang dan `pip install -r requirements.txt` sudah dijalankan.
+
+```
+cd logic/modul6
+python inferensi_modul6.py
+
+cd ../modul7
+python integrasi_modul7.py
+python tugas_c_modul7.py
+```
+
+Modul 6 menguji Facts dan Rules proposisional (Q01 sampai Q05). Modul 7 menguji Facts berstruktur, tiga Rules relasional, dan batasan waktu dan lokasi pada Tugas C.

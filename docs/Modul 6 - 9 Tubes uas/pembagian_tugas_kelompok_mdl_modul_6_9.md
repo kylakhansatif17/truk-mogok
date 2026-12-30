@@ -26,7 +26,7 @@ Gunakan nomor anggota yang sudah disepakati. Isi jawaban langsung di bagian yang
 ### Anggota 2 · Task02 Definisi Isu
 
 - [x] Isi nama isu, diagram fishbone dan narasi tiga paragraf di Word. Keenam kategori ditampilkan. Metode, Lingkungan dan Material ditandai hijau sebagai fokus kelompok.
-- [ ] Arahkan Anggota 3 ke diagram dan narasi Task02 sebagai dasar pemilihan akar masalah.
+- [x] Arahkan Anggota 3 ke diagram dan narasi Task02 sebagai dasar pemilihan akar masalah.
 
 ### Anggota 3 · Task03 Pemodelan Logika Proposisi
 
@@ -36,14 +36,14 @@ Gunakan nomor anggota yang sudah disepakati. Isi jawaban langsung di bagian yang
 
 ### Anggota 1 · Task03 Implementasi Rules
 
-- [ ] Buat tiga implikasi dari Facts yang tersedia. Tulis setiap aturan dalam bahasa natural dan Prolog. Cantumkan ID premis dan jelaskan kesimpulannya.
-- [ ] Pastikan kesimpulan yang hendak diuji diperoleh melalui Rule. Kirim Rules ke Anggota 4 dan isi kolom *lesson learnt* bagian Rules berdasarkan hasil pengujian.
+- [x] Buat tiga implikasi dari Facts yang tersedia. Tulis setiap aturan dalam bahasa natural dan Prolog. Cantumkan ID premis dan jelaskan kesimpulannya.
+- [x] Pastikan kesimpulan yang hendak diuji diperoleh melalui Rule. Kirim Rules ke Anggota 4 dan isi kolom *lesson learnt* bagian Rules berdasarkan hasil pengujian.
 
 ### Anggota 4 · Implementasi Facts dan Task04 Inferensi
 
-- [ ] Buat skrip Python dengan PySwip. Masukkan seluruh 10 Facts melalui `prolog.assertz()`, lalu tambahkan tiga Rules. Tempel kode di bagian Word yang sesuai.
-- [ ] Jalankan tiga query, masing-masing menguji kesimpulan satu Rule. Catat query, hasil aktual, Facts pendukung dan alasan hasilnya. Sertakan tangkapan layar Shell serta *lesson learnt* inferensi.
-- [ ] Bagikan skrip dan hasil uji ke seluruh anggota.
+- [x] Buat skrip Python dengan PySwip. Masukkan seluruh 10 Facts melalui `prolog.assertz()`, lalu tambahkan tiga Rules. Tempel kode di bagian Word yang sesuai.
+- [x] Jalankan tiga query, masing-masing menguji kesimpulan satu Rule. Catat query, hasil aktual, Facts pendukung dan alasan hasilnya. Sertakan tangkapan layar Shell serta *lesson learnt* inferensi.
+- [x] Bagikan skrip dan hasil uji ke seluruh anggota.
 
 **Setiap anggota** wajib mengerjakan kembali soal kelompok secara mandiri sesuai instruksi Modul 6. Jalankan kode sendiri dan tulis penjelasan hasil dengan pemahaman masing-masing.
 
@@ -58,18 +58,18 @@ Gunakan nomor anggota yang sudah disepakati. Isi jawaban langsung di bagian yang
 
 ### Anggota 4 · Tugas A dan C
 
-- [ ] Buat lima Facts baru dengan struktur atau funktor untuk data kuantitatif atau kompleks yang relevan dengan graf berbobot. Cantumkan objek, arti argumen, satuan dan sumber data. Tulis kalimat natural, FOL dan Prolog.
-- [ ] Kirim struktur ke Anggota 2 dan 1. Setelah Rules tersedia, pilih satu Rule dan jelaskan dampak penggunaan variabel dibanding konstanta terhadap pemakaian ulang pada ruas lain.
+- [x] Buat lima Facts baru dengan struktur atau funktor untuk data kuantitatif atau kompleks yang relevan dengan graf berbobot. Cantumkan objek, arti argumen, satuan dan sumber data. Tulis kalimat natural, FOL dan Prolog.
+- [x] Kirim struktur ke Anggota 2 dan 1. Setelah Rules tersedia, pilih satu Rule dan jelaskan dampak penggunaan variabel dibanding konstanta terhadap pemakaian ulang pada ruas lain.
 
 ### Anggota 2 · Tugas B
 
-- [ ] Buat tiga Rules relasional. **Setiap Rule memakai minimal dua variabel berbeda**, misalnya X dan Y. Jelaskan relasi antarobjek yang dihasilkan serta cara kedua variabel memperoleh nilai dari Facts.
-- [ ] Tulis tiap Rule dalam bahasa natural, FOL dengan kuantor universal dan Prolog. Kirim ke Anggota 1 untuk diuji dan Anggota 4 untuk dianalisis.
+- [x] Buat tiga Rules relasional. **Setiap Rule memakai minimal dua variabel berbeda**, misalnya X dan Y. Jelaskan relasi antarobjek yang dihasilkan serta cara kedua variabel memperoleh nilai dari Facts.
+- [x] Tulis tiap Rule dalam bahasa natural, FOL dengan kuantor universal dan Prolog. Kirim ke Anggota 1 untuk diuji dan Anggota 4 untuk dianalisis.
 
 ### Anggota 1 · Tugas C dan integrasi
 
-- [ ] Jelaskan batasan waktu dan ruang dalam model. Berikan minimal satu solusi Prolog yang konkret, misalnya penambahan argumen waktu dan lokasi pada kondisi lalu lintas.
-- [ ] Gabungkan lima Facts predikat, lima Facts struktur dan tiga Rules. Untuk pemeriksaan tim, uji predikat, pengambilan nilai dari struktur dan relasi dua variabel. Simpan query, solusi dan tangkapan layar hasil.
+- [x] Jelaskan batasan waktu dan ruang dalam model. Berikan minimal satu solusi Prolog yang konkret, misalnya penambahan argumen waktu dan lokasi pada kondisi lalu lintas.
+- [x] Gabungkan lima Facts predikat, lima Facts struktur dan tiga Rules. Untuk pemeriksaan tim, uji predikat, pengambilan nilai dari struktur dan relasi dua variabel. Simpan query, solusi dan tangkapan layar hasil.
 
 ## Modul 8 · Validitas kebijakan dan aplikasi Streamlit
 
@@ -77,9 +77,9 @@ Gunakan nomor anggota yang sudah disepakati. Isi jawaban langsung di bagian yang
 
 ### Anggota 2 · Tugas A dan Tugas B Tahap 2
 
-- [ ] **Tugas A, kasus hoax.** Tuliskan tiga premis dari soal dalam FOL dengan ∀ dan →. Buat berkas KB dan implementasi PySwip berisi tiga Rules serta Fact bahwa akun1 menyebarkan hoax. Dokumentasikan fakta awal yang dipakai.
-- [ ] Jalankan `sulit_diberantas(akun1)`, lampirkan hasil dan jelaskan urutan menyebarkan hoax → anonim → sulit dilacak → sulit diberantas. Jelaskan penerapan Modus Ponens berulang serta cara merangkai implikasi dengan Hypothetical Syllogism. Isi *lesson learnt* Tugas A.
-- [ ] **Tugas B, kasus truk.** Terjemahkan kelima Rules Anggota 3 ke FOL dengan ∀, ∧ dan →. Isi tabel Struktur Argumen untuk rantai tiga langkah, termasuk Premis 1–3, fakta spesifik dan kesimpulan. Tuliskan formulasi P1–P3 pada kolom modul dan sertakan semua syarat pendukung. Kirim ke Anggota 4.
+- [x] **Tugas A, kasus hoax.** Tuliskan tiga premis dari soal dalam FOL dengan ∀ dan →. Buat berkas KB dan implementasi PySwip berisi tiga Rules serta Fact bahwa akun1 menyebarkan hoax. Dokumentasikan fakta awal yang dipakai.
+- [x] Jalankan `sulit_diberantas(akun1)`, lampirkan hasil dan jelaskan urutan menyebarkan hoax → anonim → sulit dilacak → sulit diberantas. Jelaskan penerapan Modus Ponens berulang serta cara merangkai implikasi dengan Hypothetical Syllogism. Isi *lesson learnt* Tugas A.
+- [x] **Tugas B, kasus truk.** Terjemahkan kelima Rules Anggota 3 ke FOL dengan ∀, ∧ dan →. Isi tabel Struktur Argumen untuk rantai tiga langkah, termasuk Premis 1–3, fakta spesifik dan kesimpulan. Tuliskan formulasi P1–P3 pada kolom modul dan sertakan semua syarat pendukung. Kirim ke Anggota 4.
 
 ### Anggota 3 · Tugas B Tahap 1 dan pengujian inferensi
 
@@ -90,18 +90,18 @@ Gunakan nomor anggota yang sudah disepakati. Isi jawaban langsung di bagian yang
 
 ### Anggota 1 · Tugas B Tahap 2 dan 4 · Penanggung jawab visualisasi
 
-- [ ] Implementasikan KB kasus truk di Python dengan PySwip. Siapkan `prolog_kb.pl` dan modifikasi template modul menjadi `app_inferensi_streamlit.py`. Pastikan hasil kelima query di aplikasi sama dengan hasil skrip Python.
-- [ ] Sediakan tampilan KB, pilihan lima inferensi, tombol jalankan, input query kustom dan hasilnya. Jalankan dari folder aplikasi dengan `streamlit run app_inferensi_streamlit.py`.
-- [ ] **Rancang tampilan utama.** Gunakan judul kasus, ringkasan jumlah Facts dan Rules dari KB, serta tiga tab yang jelas untuk Basis Pengetahuan, Uji Inferensi dan Query Kustom. Buat daftar Facts dan Rules mudah dicari berdasarkan ID atau predikat.
-- [ ] **Jadikan alur pembuktian sebagai visual utama.** Saat query dipilih, tampilkan simpul fakta awal → aturan → kesimpulan antara → hasil akhir. Tampilkan syarat tambahan sebagai cabang yang masuk ke aturan terkait. Beri nomor langkah dan label singkat berbahasa Indonesia. Sediakan detail untuk melihat sintaks Prolog dan nilai variabel.
-- [ ] **Tampilkan hasil sesuai eksekusi.** Sorot cabang yang berhasil dan tandai titik berhenti ketika syarat belum terbukti. Bedakan status “Terbukti”, “Belum terbukti” dan “Query tidak valid” dengan teks, ikon dan warna. Gunakan jejak yang telah diverifikasi untuk lima query pilihan. Untuk query kustom tampilkan solusi aktual yang tersedia.
-- [ ] **Rapikan desain.** Gunakan latar terang, teks gelap, aksen hijau yang selaras dengan fishbone dan warna jingga untuk syarat yang belum terpenuhi. Atur jarak, ukuran huruf dan arah panah agar label terbaca saat dimasukkan ke Word. Uji pada layar laptop dan jendela sempit. Serahkan aplikasi beserta cara menjalankannya kepada Anggota 4.
+- [x] Implementasikan KB kasus truk di Python dengan PySwip. Siapkan `prolog_kb.pl` dan modifikasi template modul menjadi `app_inferensi_streamlit.py`. Pastikan hasil kelima query di aplikasi sama dengan hasil skrip Python.
+- [x] Sediakan tampilan KB, pilihan lima inferensi, tombol jalankan, input query kustom dan hasilnya. Jalankan dari folder aplikasi dengan `streamlit run app_inferensi_streamlit.py`.
+- [x] **Rancang tampilan utama.** Gunakan judul kasus, ringkasan jumlah Facts dan Rules dari KB, serta tiga tab yang jelas untuk Basis Pengetahuan, Uji Inferensi dan Query Kustom. Buat daftar Facts dan Rules mudah dicari berdasarkan ID atau predikat.
+- [x] **Jadikan alur pembuktian sebagai visual utama.** Saat query dipilih, tampilkan simpul fakta awal → aturan → kesimpulan antara → hasil akhir. Tampilkan syarat tambahan sebagai cabang yang masuk ke aturan terkait. Beri nomor langkah dan label singkat berbahasa Indonesia. Sediakan detail untuk melihat sintaks Prolog dan nilai variabel.
+- [x] **Tampilkan hasil sesuai eksekusi.** Sorot cabang yang berhasil dan tandai titik berhenti ketika syarat belum terbukti. Bedakan status “Terbukti”, “Belum terbukti” dan “Query tidak valid” dengan teks, ikon dan warna. Gunakan jejak yang telah diverifikasi untuk lima query pilihan. Untuk query kustom tampilkan solusi aktual yang tersedia.
+- [x] **Rapikan desain.** Gunakan latar terang, teks gelap, aksen hijau yang selaras dengan fishbone dan warna jingga untuk syarat yang belum terpenuhi. Atur jarak, ukuran huruf dan arah panah agar label terbaca saat dimasukkan ke Word. Uji pada layar laptop dan jendela sempit. Serahkan aplikasi beserta cara menjalankannya kepada Anggota 4.
 
 ### Anggota 4 · Tugas B Tahap 3 dan dokumentasi Tahap 4
 
-- [ ] Susun lima baris analisis. Untuk setiap query cantumkan hasil, jenis inferensi, FOL, fakta awal, urutan penerapan Rules dan kesimpulan. Jelaskan syarat yang belum terpenuhi jika pembuktian gagal.
-- [ ] Cocokkan alur visual dengan tabel analisis. Periksa keterbacaan label, panah, kontras dan hasil query kustom. Laporkan ketidaksesuaian kepada Anggota 1 untuk diperbaiki sebelum mengambil gambar.
-- [ ] Masukkan tiga screenshot wajib ke Word, masing-masing dengan keterangan gambar. Tampilkan gambaran umum KB, bukti uji rantai tiga langkah dan bukti uji query kustom. Isi *lesson learnt* Tugas B.
+- [x] Susun lima baris analisis. Untuk setiap query cantumkan hasil, jenis inferensi, FOL, fakta awal, urutan penerapan Rules dan kesimpulan. Jelaskan syarat yang belum terpenuhi jika pembuktian gagal.
+- [x] Cocokkan alur visual dengan tabel analisis. Periksa keterbacaan label, panah, kontras dan hasil query kustom. Laporkan ketidaksesuaian kepada Anggota 1 untuk diperbaiki sebelum mengambil gambar.
+- [x] Masukkan tiga screenshot wajib ke Word, masing-masing dengan keterangan gambar. Tampilkan gambaran umum KB, bukti uji rantai tiga langkah dan bukti uji query kustom. Isi *lesson learnt* Tugas B.
 
 ## Modul 9 · Unifikasi dan resolusi
 
@@ -109,13 +109,13 @@ Gunakan nomor anggota yang sudah disepakati. Isi jawaban langsung di bagian yang
 
 ### Anggota 4 · Tugas A, unifikasi goal
 
-- [ ] Pilih inferensi dua langkah paling kompleks. Cantumkan ID query, goal konkret, kedua Rules dalam Prolog dan seluruh Facts pendukung. Bagikan kepada tim.
-- [ ] Cocokkan goal dengan head Rule terakhir. Tulis MGU (substitusi paling umum), hasil substitusi dan seluruh subgoal yang masih harus dibuktikan.
+- [x] Pilih inferensi dua langkah paling kompleks. Cantumkan ID query, goal konkret, kedua Rules dalam Prolog dan seluruh Facts pendukung. Bagikan kepada tim.
+- [x] Cocokkan goal dengan head Rule terakhir. Tulis MGU (substitusi paling umum), hasil substitusi dan seluruh subgoal yang masih harus dibuktikan.
 
 ### Anggota 2 · Tugas A, unifikasi body
 
-- [ ] Lanjutkan dari subgoal Anggota 4. Cocokkan setiap bagian body dengan head Rule atau Fact yang sesuai hingga semua syarat terbukti. Tulis MGU pada tiap langkah, termasuk substitusi kosong jika sudah identik.
-- [ ] Ringkas premis, fakta spesifik, fakta pendukung dan konsekuensi rantai yang sama. Serahkan ke Anggota 3 untuk pengecekan klausa.
+- [x] Lanjutkan dari subgoal Anggota 4. Cocokkan setiap bagian body dengan head Rule atau Fact yang sesuai hingga semua syarat terbukti. Tulis MGU pada tiap langkah, termasuk substitusi kosong jika sudah identik.
+- [x] Ringkas premis, fakta spesifik, fakta pendukung dan konsekuensi rantai yang sama. Serahkan ke Anggota 3 untuk pengecekan klausa.
 
 ### Anggota 3 · Tugas B, bentuk klausa dan negasi
 
@@ -124,12 +124,12 @@ Gunakan nomor anggota yang sudah disepakati. Isi jawaban langsung di bagian yang
 
 ### Anggota 1 · Tugas B, pembuktian resolusi
 
-- [ ] Buat tabel berisi nomor langkah, pasangan klausa, literal yang berlawanan, MGU dan klausa hasil. Selesaikan seluruh syarat hingga mencapai klausa kosong □.
-- [ ] Jelaskan mengapa kontradiksi antara KB dan negasi goal membuktikan goal. Isi *lesson learnt* akhir Modul 9.
+- [x] Buat tabel berisi nomor langkah, pasangan klausa, literal yang berlawanan, MGU dan klausa hasil. Selesaikan seluruh syarat hingga mencapai klausa kosong □.
+- [x] Jelaskan mengapa kontradiksi antara KB dan negasi goal membuktikan goal. Isi *lesson learnt* akhir Modul 9.
 
 ## Pemeriksaan akhir kelompok
 
-- [ ] Setiap anggota sudah mengisi bagian Word yang menjadi tanggung jawabnya dan memeriksa kembali kolom *lesson learnt* pada template, termasuk bagian praktikum pendahuluan masing-masing.
-- [ ] Anggota 3 mencocokkan istilah dan data antar-modul. Anggota 2 memeriksa kesesuaian FOL, premis dan kesimpulan.
-- [ ] Anggota 1 menjalankan ulang kode dan aplikasi dari awal. Anggota 4 memeriksa semua gambar dan hasil pengujian pada ukuran cetak.
-- [ ] Tim menggabungkan satu dokumen kerja per modul dan memastikan pengerjaan ulang individu Modul 6 selesai. Ikuti ketentuan pengumpulan dosen untuk berkas akhir.
+- [x] Setiap anggota sudah mengisi bagian Word yang menjadi tanggung jawabnya dan memeriksa kembali kolom *lesson learnt* pada template, termasuk bagian praktikum pendahuluan masing-masing.
+- [x] Anggota 3 mencocokkan istilah dan data antar-modul. Anggota 2 memeriksa kesesuaian FOL, premis dan kesimpulan.
+- [x] Anggota 1 menjalankan ulang kode dan aplikasi dari awal. Anggota 4 memeriksa semua gambar dan hasil pengujian pada ukuran cetak.
+- [x] Tim menggabungkan satu dokumen kerja per modul dan memastikan pengerjaan ulang individu Modul 6 selesai. Ikuti ketentuan pengumpulan dosen untuk berkas akhir.
