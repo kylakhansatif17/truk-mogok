@@ -1,0 +1,161 @@
+{
+  "sumber": {
+    "berita": {
+      "nama": "detikNews, 18 Maret 2025",
+      "url": "https://news.detik.com/berita/d-7828306/truk-kontainer-mogok-di-jalan-sempit-berujung-horor-macet-di-depok"
+    },
+    "pkji": {
+      "nama": "Tabel kapasitas PKJI tim (docs/data/tabel_kapasitas_pkji.csv)",
+      "url": ""
+    },
+    "ruas": {
+      "nama": "Data ruas tim (docs/data/ruas_radar_auri.csv)",
+      "url": ""
+    },
+    "berita17": {
+      "nama": "detikNews, 17 Maret 2025",
+      "url": "https://news.detik.com/berita/d-7827469/truk-kontainer-mogok-melintang-di-jalan-radar-auri-depok-lalin-macet"
+    }
+  },
+  "klausa": {
+    "F01": {
+      "sumber": [
+        "berita"
+      ],
+      "dasar": "truk_a adalah truk kontainer dalam kejadian ini."
+    },
+    "F02": {
+      "sumber": [
+        "ruas"
+      ],
+      "dasar": "Truk berada di ruas N10-N16."
+    },
+    "F03": {
+      "sumber": [
+        "berita"
+      ],
+      "dasar": "Ruas ini menanjak. Besar kemiringannya tidak diukur."
+    },
+    "F04": {
+      "sumber": [
+        "pkji",
+        "berita"
+      ],
+      "dasar": "Jalannya sempit, lebarnya hanya 5,79 m (FCLJ 0,80, di bawah batas 0,85)."
+    },
+    "F05": {
+      "sumber": [
+        "pkji"
+      ],
+      "dasar": "Hambatan di pinggir jalan sangat tinggi."
+    },
+    "F06": {
+      "sumber": [
+        "berita"
+      ],
+      "dasar": "Truk tidak kuat menanjak."
+    },
+    "F07": {
+      "sumber": [
+        "pkji"
+      ],
+      "dasar": "Ruas pembanding. Lebarnya 5,77 m, jadi juga sempit."
+    },
+    "F08": {
+      "sumber": [
+        "pkji"
+      ],
+      "dasar": "Ruas pembanding. Hambatan di pinggir jalannya tinggi."
+    },
+    "R01": {
+      "sumber": [],
+      "dasar": "Truk kontainer berat, jadi bisa mogok saat melewati tanjakan."
+    },
+    "R02": {
+      "sumber": [],
+      "dasar": "Truk akan mogok kalau ternyata tidak kuat menanjak."
+    },
+    "R03": {
+      "sumber": [],
+      "dasar": "Truk sebesar itu, kalau mogok di jalan sempit, menutup lajur."
+    },
+    "R04": {
+      "sumber": [],
+      "dasar": "Lajur tertutup dan pinggir jalan ramai membuat kendaraan susah lewat, jadi macet."
+    },
+    "R05": {
+      "sumber": [],
+      "dasar": "Kalau ruas itu macet dan dilewati truk kontainer, kami usulkan truk dibatasi."
+    }
+  },
+  "kesimpulan": {
+    "Q01": {
+      "sumber": [
+        "berita",
+        "ruas"
+      ],
+      "catatan": "Dari F01, F02, F03 lewat R01."
+    },
+    "Q02": {
+      "sumber": [
+        "berita",
+        "ruas"
+      ],
+      "catatan": "Dari hasil Q01 dan F06 lewat R02."
+    },
+    "Q03": {
+      "sumber": [
+        "berita",
+        "pkji"
+      ],
+      "catatan": "Dari hasil Q02 dan F04 lewat R03."
+    },
+    "Q04": {
+      "sumber": [
+        "berita",
+        "pkji"
+      ],
+      "catatan": "Dari hasil Q03 dan F05 lewat R04."
+    },
+    "Q05": {
+      "sumber": [
+        "pkji"
+      ],
+      "catatan": "Belum terbukti, karena tidak ada data truk_a lewat di ruas N11-N12."
+    }
+  },
+  "predikat": {
+    "truk_kontainer/1": "X adalah truk kontainer",
+    "melintas/2": "truk X melintas di ruas R",
+    "ruas_menanjak/1": "ruas R menanjak",
+    "ruas_sempit/1": "ruas R sempit",
+    "hambatan_samping_tinggi/1": "hambatan samping ruas R tinggi",
+    "tidak_kuat_menanjak/1": "truk X tidak kuat menanjak",
+    "berisiko_mogok/2": "truk X berisiko mogok di ruas R",
+    "mogok_di/2": "truk X mogok di ruas R",
+    "menutup_lajur/2": "truk X menutup lajur ruas R",
+    "kemacetan_di/1": "terjadi kemacetan di ruas R",
+    "perlu_pembatasan/1": "ruas R perlu pembatasan truk"
+  },
+  "atom": {
+    "truk_a": "nama untuk truk kontainer dalam kejadian ini",
+    "ruas_n10_n16": "ruas antara simpul N10 dan N16 pada graf (lokasi truk)",
+    "ruas_n11_n12": "ruas antara simpul N11 dan N12 pada graf (pembanding)"
+  },
+  "variabel": {
+    "X": "mewakili truk",
+    "R": "mewakili ruas jalan",
+    "_": "variabel anonim, nilainya tidak perlu ditampilkan"
+  },
+  "istilah": {
+    "Fact": "pernyataan yang dianggap sudah benar",
+    "Rule": "aturan: kesimpulan berlaku jika semua syarat terpenuhi",
+    "Predikat": "sifat atau hubungan, misalnya melintas/2 (angka = jumlah argumen)",
+    "Atom": "nama objek tertentu, diawali huruf kecil",
+    "Variabel": "pengganti objek, diawali huruf besar atau garis bawah",
+    "Unifikasi": "mencocokkan dua pernyataan dengan memberi nilai pada variabel",
+    "CNF": "bentuk klausa: literal yang digabung dengan ATAU",
+    "Resolusi": "menggabungkan dua klausa dengan menghapus literal yang berlawanan",
+    "Klausa kosong": "tanda kontradiksi, sehingga goal terbukti"
+  }
+}

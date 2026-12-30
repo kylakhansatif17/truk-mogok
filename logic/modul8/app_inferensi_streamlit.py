@@ -2,6 +2,7 @@
 Jalankan dari folder ini:  streamlit run app_inferensi_streamlit.py
 """
 import itertools
+import json
 import re
 import threading
 from pathlib import Path
@@ -10,6 +11,8 @@ import streamlit as st
 from pyswip import Prolog
 
 KB_FILE = Path(__file__).with_name("prolog_kb.pl")
+# Referensi dan glossary disimpan terpisah dari kode
+REF = json.loads(Path(__file__).with_name("referensi.json").read_text(encoding="utf-8"))
 
 # Label bahasa Indonesia untuk tiap predikat
 LABEL = {
@@ -241,11 +244,86 @@ def rincian(node):
 def tampilkan_bukti(goal, facts, rules):
     pohon = jejak(goal, facts, rules)
     st.graphviz_chart(gambar(pohon))
+    nilai = [{"Rule": n["kode"], "Variabel": k, "Nilai": v}
+             for n in rincian(pohon) for k, v in n["nilai"].items()]
+    if nilai:
+        st.markdown("**Tabel unifikasi**")
+        tabel(nilai, kode=("Variabel", "Nilai"))
     with st.expander("Detail: sintaks Prolog dan nilai variabel"):
         for n in rincian(pohon):
             st.markdown(f"**{n['kode']}** ({'terbukti' if n['ok'] else 'belum terbukti'})")
             st.code(n["sintaks"].strip() + ".", language="prolog")
             st.write(", ".join(f"{k} = {v}" for k, v in n["nilai"].items() if not k == "_"))
+
+
+# ---------- FOL, CNF, resolusi ----------
+def bersih(goal):
+    """Buang akhiran nomor pada variabel hasil ganti nama (X_3 -> X)."""
+    return tulis((goal[0], tuple(re.sub(r"_\d+$", "", a) or "_" for a in goal[1])))
+
+
+def beri_nama(head, body):
+    """Variabel anonim diberi nama Y agar bisa ditulis dalam FOL dan CNF."""
+    ubah = lambda g: (g[0], tuple("Y" if a == "_" else a for a in g[1]))
+    return ubah(head), [ubah(g) for g in body]
+
+
+def fol(head, body):
+    head, body = beri_nama(head, body)
+    var = list(dict.fromkeys(a for g in body + [head] for a in g[1] if is_var(a)))
+    kuantor = " ".join(f"∀{v}" for v in var)
+    return f"{kuantor} ( {' ∧ '.join(map(tulis, body))} → {tulis(head)} )"
+
+
+def cnf(head, body):
+    head, body = beri_nama(head, body)
+    return " ∨ ".join([f"¬{tulis(g)}" for g in body] + [tulis(head)])
+
+
+def resolusi(pohon):
+    """Resolusi dari negasi goal, mengikuti urutan pembuktian Prolog."""
+    sisa, langkah = [pohon["goal"]], []
+
+    def klausa():
+        return " ∨ ".join(f"¬{bersih(g)}" for g in sisa) if sisa else "□ (klausa kosong)"
+
+    def proses(n):
+        if n["jenis"] == "tidak_ada":
+            return False
+        sebelum, lawan = klausa(), bersih(sisa[0])
+        if n["jenis"] == "fakta":
+            nilai = ""
+            sisa.pop(0)
+        else:
+            nilai = ", ".join(f"{k} = {v}" for k, v in n["nilai"].items())
+            sisa[0:1] = [a["goal"] for a in n["anak"]]
+        langkah.append({"Langkah": len(langkah) + 1, "Klausa awal": sebelum,
+                        "Dipakai": n["kode"], "Literal yang dihapus": lawan,
+                        "Unifikasi": "{" + nilai + "}", "Hasil": klausa()})
+        for a in n.get("anak", []):
+            if a["jenis"] == "lewat" or not proses(a):
+                return False
+        return True
+
+    selesai = proses(pohon)
+    return langkah, selesai, (bersih(sisa[0]) if sisa else "")
+
+
+def tautan(daftar):
+    hasil = []
+    for k in daftar:
+        x = REF["sumber"][k]
+        hasil.append(f"[{x['nama']}]({x['url']})" if x["url"] else x["nama"])
+    return "; ".join(hasil)
+
+
+def tabel(baris, kode=()):
+    """Tabel markdown. Kolom pada `kode` ditulis sebagai kode agar _ tidak hilang."""
+    kolom = list(baris[0])
+    garis = ["| " + " | ".join(kolom) + " |", "|" + "---|" * len(kolom)]
+    for b in baris:
+        garis.append("| " + " | ".join(f"`{b[k]}`" if k in kode else str(b[k]) for k in kolom) + " |")
+    st.markdown("\n".join(garis))
 
 
 def status(terbukti):
@@ -266,18 +344,28 @@ k1, k2 = st.columns(2)
 k1.metric("Jumlah Facts", len(facts))
 k2.metric("Jumlah Rules", len(rules))
 
-tab_kb, tab_uji, tab_kustom = st.tabs(["Basis Pengetahuan", "Uji Inferensi", "Query Kustom"])
+tab_kb, tab_uji, tab_res, tab_kustom, tab_glos = st.tabs(
+    ["Basis Pengetahuan", "Uji Inferensi", "Resolusi", "Query Kustom", "Glossary"])
 
 with tab_kb:
     cari = st.text_input("Cari ID atau predikat (contoh: F04, R02, mogok_di)").strip().lower()
+    notasi = {r[0]: fol(r[1], r[2]) for r in rules}
     for judul, data in [("Facts", [(f[0], f[2]) for f in facts]),
                         ("Rules", [(r[0], r[3]) for r in rules])]:
         st.subheader(judul)
         cocok = [(k, t.strip() + ".") for k, t in data if cari in f"{k} {t}".lower()]
         if cocok:
             for k, t in cocok:
+                ref = REF["klausa"].get(k)
                 st.markdown(f"**{k}**")
                 st.code(t, language="prolog")
+                if k in notasi:
+                    st.markdown(f"FOL: `{notasi[k]}`")
+                if ref:
+                    if k in notasi:
+                        st.caption(f"**Alasan:** {ref['dasar']}")
+                    else:
+                        st.caption(f"{ref['dasar']} **Sumber:** {tautan(ref['sumber'])}")
         else:
             st.caption("Tidak ada yang cocok.")
 
@@ -289,6 +377,31 @@ with tab_uji:
         st.code(f"?- {pilih[2]}.", language="prolog")
         status(bool(jalankan(pilih[2])))
         tampilkan_bukti(pecah_goal(pilih[2]), facts, rules)
+        ref = REF["kesimpulan"][pilih[0]]
+        st.info(f"**Asal kesimpulan.** {ref['catatan']}\n\n**Sumber data:** {tautan(ref['sumber'])}")
+
+with tab_res:
+    st.markdown("Resolusi membuktikan goal dengan **menambahkan negasinya**, "
+                "lalu mencari kontradiksi (klausa kosong □).")
+    st.subheader("1. Bentuk klausa (CNF)")
+    st.caption("P → Q ditulis ¬P ∨ Q. Fact sudah berbentuk klausa.")
+    tabel([{"ID": r[0], "Klausa": cnf(r[1], r[2])} for r in rules]
+          + [{"ID": f[0], "Klausa": tulis(f[1])} for f in facts], kode=("Klausa",))
+    p = st.selectbox("Pilih goal", PILIHAN, format_func=lambda p: f"{p[0]} · {p[2]}", key="res")
+    st.subheader("2. Negasi goal")
+    st.code(f"¬{p[2]}", language=None)
+    st.subheader("3. Langkah resolusi")
+    langkah, selesai, mentok = resolusi(jejak(pecah_goal(p[2]), facts, rules))
+    for x in langkah:
+        with st.container(border=True):
+            st.markdown(f"**Langkah {x['Langkah']}** · dengan **{x['Dipakai']}** · "
+                        f"hapus `{x['Literal yang dihapus']}` · unifikasi `{x['Unifikasi']}`")
+            st.code(x["Hasil"], language=None, wrap_lines=True)
+    if selesai:
+        st.success(f"✅ Klausa kosong □ diperoleh, jadi {p[2]} terbukti.")
+    else:
+        st.warning(f"⚠️ Berhenti di `{mentok}` karena tidak ada Fact atau Rule yang cocok. "
+                   "Klausa kosong tidak diperoleh, jadi goal belum terbukti.")
 
 with tab_kustom:
     teks = st.text_input("Masukkan query (contoh: perlu_pembatasan(R))")
@@ -308,3 +421,9 @@ with tab_kustom:
             for u in unik:
                 st.code(u, language="prolog")
             tampilkan_bukti(goal, facts, rules)
+
+with tab_glos:
+    for judul, kunci_ref, kolom in [("Predikat", "predikat", "Predikat"), ("Atom", "atom", "Atom"),
+                                    ("Variabel", "variabel", "Variabel"), ("Istilah", "istilah", "Istilah")]:
+        st.subheader(judul)
+        tabel([{kolom: k, "Arti": v} for k, v in REF[kunci_ref].items()], kode=(kolom,) if kunci_ref != "istilah" else ())
