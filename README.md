@@ -1,6 +1,4 @@
-================================================================================
-TRUK MOGOK: ANALISIS MAXIMUM FLOW DAN BOTTLENECK DI JL. RADAR AURI, DEPOK
-================================================================================
+# TRUK MOGOK: ANALISIS MAXIMUM FLOW DAN BOTTLENECK DI JL. RADAR AURI, DEPOK
 
 Tugas Besar ETS Matematika Diskrit Lanjut 2026, Kelas 2A D4.
 
