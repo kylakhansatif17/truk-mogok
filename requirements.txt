@@ -14,3 +14,6 @@ openpyxl>=3.1.0
 
 # --- Optional/Development: Testing & Code Quality ---
 pytest>=7.0.0
+
+# --- Logika Prolog (Modul 6-9) ---
+pyswip
