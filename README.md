@@ -125,3 +125,16 @@ JSON terlebih dahulu.
 6. Tautan
 - Link GitHub: https://github.com/kylakhansatif17/truk-mogok.git
 - Link Youtube Video: https://youtu.be/iLE3gu9a8WA?si=Fsx7HMQLZIthhqee
+
+## Aplikasi Inferensi Logika (Modul 8)
+
+Syarat: **SWI-Prolog** sudah terpasang.
+
+```
+pip install -r requirements.txt
+cd logic/modul8
+streamlit run app_inferensi_streamlit.py
+```
+
+Fitur: Basis Pengetahuan, Uji Inferensi, Resolusi, Query Kustom, dan Glossary.
+Isi referensi dan glossary ada di `logic/modul8/referensi.json`.
