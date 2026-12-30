@@ -3,6 +3,7 @@ Jalankan dari folder ini:  streamlit run app_inferensi_streamlit.py
 """
 import itertools
 import json
+import os
 import re
 import threading
 from pathlib import Path
@@ -76,7 +77,8 @@ def kunci():
 def jalankan(query):
     with kunci():
         prolog = Prolog()
-        prolog.consult(KB_FILE.as_posix())
+        os.chdir(KB_FILE.parent)
+        prolog.consult(KB_FILE.name)
         return list(prolog.query(query))
 
 
